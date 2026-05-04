@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 لجين</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Amiri','Cairo', sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background: linear-gradient(135deg,#ffe4ec,#fff0f5,#ffffff,#ffe9f3);
+  background-size:300% 300%;
+  animation:softMove 12s ease infinite;
+}
+
+@keyframes softMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* 💖 قلوب */
+#hearts{
+  position:fixed;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:0;
+}
+
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:14px;
+  opacity:0.6;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  100%{transform:translateY(-100vh);opacity:1;}
+}
+
+/* الكرت */
+.card{
+  background:white;
+  width:360px;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  position:relative;
+  z-index:2;
+}
+
+/* صورة القط */
+img{
+  width:150px;
+  border-radius:15px;
+  margin-bottom:10px;
+}
+
+/* العنوان */
+h1{
+  color:#ff4d6d;
+}
+
+/* النص */
+#liveText{
+  margin-top:10px;
+  color:#555;
+  font-size:14px;
+  min-height:60px;
+  line-height:1.6;
+  white-space:pre-wrap;
+}
+
+/* 💖 I LOVE U */
+#love{
+  margin-top:15px;
+  font-size:22px;
+  color:#ff4d6d;
+  font-weight:bold;
+  animation:beat 1.5s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+/* sparkles */
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:#ffb6c1;
+  border-radius:50%;
+  pointer-events:none;
+  animation:fade 1s forwards;
+  z-index:3;
+}
+
+@keyframes fade{
+  to{
+    transform:scale(3);
+    opacity:0;
+  }
+}
+
+/* 🎬 النهاية السينمائية */
+#endingScene{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:9999;
+}
+
+.endingBox{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+#name{
+  font-size:32px;
+  color:#ff4d6d;
+  margin:10px 0;
+  animation:glow 1.5s infinite;
+}
+
+@keyframes glow{
+  0%,100%{text-shadow:0 0 10px #ff4d6d;}
+  50%{text-shadow:0 0 25px #ff4d6d;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 💖 قلوب -->
+<div id="hearts"></div>
+
+<div class="card">
+
+  <img id="img" src="https://media.giphy.com/media/ASd0Ukj0y3qMM/giphy.gif">
+
+  <h1>💖 لجين</h1>
+
+  <div id="liveText"></div>
+
+  <div id="love">I LOVE U 💖</div>
+
+</div>
+
+<!-- 🎬 النهاية -->
+<div id="endingScene">
+  <div class="endingBox">
+    <h1>💖 النهاية</h1>
+    <h2 id="name">لجين</h2>
+    <p id="finalMsg"></p>
+  </div>
+</div>
+
+<script>
+
+/* 💖 قلوب */
+for(let i=0;i<50;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top=Math.random()*100+"vh";
+  document.getElementById("hearts").appendChild(h);
+}
+
+/* 🐱 قطط */
+let images = [
+  "https://media.giphy.com/media/ASd0Ukj0y3qMM/giphy.gif",
+  "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif",
+  "https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif",
+  "https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif"
+];
+
+let i=0;
+setInterval(()=>{
+  document.getElementById("img").src = images[i];
+  i=(i+1)%images.length;
+},2500);
+
+/* ⌨️ كتابة مباشرة */
+let messages = [
+  "🐱 القطط لطيفة مثل قلبك تمامًا",
+  "💖 وجودك يجعل كل شيء أجمل",
+  "🌸 أنتِ هدوء جميل مثل قطة نائمة",
+  "🐾 بعض الأرواح تشبه القطط… ناعمة ولطيفة",
+  "💌 أحب الأشياء البسيطة… مثل ابتسامتك"
+];
+
+let m=0, c=0;
+
+function type(){
+  let text = messages[m];
+
+  if(c === 0){
+    document.getElementById("liveText").innerHTML="";
+  }
+
+  if(c < text.length){
+    document.getElementById("liveText").innerHTML += text.charAt(c);
+    c++;
+    setTimeout(type,70);
+  } else {
+    setTimeout(()=>{
+      m=(m+1)%messages.length;
+      c=0;
+      type();
+    },1200);
+  }
+}
+type();
+
+/* 🎀 sparkles */
+document.addEventListener("mousemove",(e)=>{
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=e.pageX+"px";
+  s.style.top=e.pageY+"px";
+  document.body.appendChild(s);
+
+  setTimeout(()=>s.remove(),1000);
+});
+
+/* 🎬 النهاية السينمائية */
+function showEnding(){
+  document.getElementById("endingScene").style.display="flex";
+
+  let text="هذه ليست مجرد صفحة… هذه رسالة لكِ من القلب 💖";
+  let i=0;
+
+  let interval=setInterval(()=>{
+    document.getElementById("finalMsg").innerHTML += text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  },60);
+
+  for(let j=0;j<40;j++){
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.style.position="fixed";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="100vh";
+    h.style.fontSize="20px";
+    h.style.animation="floatUp 3s linear forwards";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+/* ⏳ تشغيل النهاية بعد وقت */
+setTimeout(showEnding, 25000);
+
+</script>
+
+</body>
+</html>
